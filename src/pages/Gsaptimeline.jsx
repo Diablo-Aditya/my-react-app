@@ -2,20 +2,32 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
 const GsapTo2 = () => {
+  const timeline = gsap.timeline({ repeat: -1, repeatDelay: 2, yoyo: true });
   useGSAP(() => {
-    gsap.fromTo("#box",{
-        x:0,
-        rotation:0,
-        borderRadius:'0%'
-    } ,{
-      x: 500, 
+    timeline.to("#yellow-box", {
+      x: 250,
       duration: 2,
       backgroundColor: "red",
-      borderRadius: "50%",
-      repeat: -1,
-      yoyo: true,
+      borderRadius: "100%",
+      rotation: 360,
 
-      
+      ease: "back.inOut",
+    });
+    timeline.to("#yellow-box", {
+      y: 250,
+      scale: 2,
+      rotation: 360,
+      borderRadius: "100%",
+      ease: "back.inOut",
+    });
+    timeline.to("#yellow-box", {
+      x: 500,
+      duration: 2,
+      scale: 1.5,
+      rotation: 360,
+      borderRadius: "0%",
+
+      ease: "back.inOut",
     });
   }, []);
   return (
@@ -37,6 +49,20 @@ const GsapTo2 = () => {
       <div className="mt-20">
         <div id="box" className="w-20 h-20 bg-blue-500"></div>
       </div>
+      <div className="mt-20 space-y-10">
+        <button
+          onClick={() => {
+            if (timeline.paused()) {
+              timeline.play();
+            } else {
+              timeline.pause();
+            }
+          }}
+        >
+          Play/Pause
+        </button>
+      </div>
+      <div id="yellow-box" className="w-20 h-20 bg-yellow-500 mt-10"></div>
     </main>
   );
 };

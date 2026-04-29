@@ -3,20 +3,22 @@ import gsap from "gsap";
 
 const GsapTo1 = () => {
   useGSAP(() => {
-    gsap.fromTo("#box",{
-        x:0,
-        rotation:0,
-        borderRadius:'0%'
-    } ,{
-      x: 500, 
-      duration: 2,
-      backgroundColor: "red",
-      borderRadius: "50%",
-      repeat: -1,
-      yoyo: true,
-
-      
-    });
+    gsap.fromTo(
+      "#box",
+      {
+        x: 0,
+        rotation: 0,
+        borderRadius: "0%",
+      },
+      {
+        x: 500,
+        duration: 2,
+        backgroundColor: "red",
+        borderRadius: "50%",
+        repeat: -1,
+        yoyo: true,
+      },
+    );
   }, []);
   return (
     <main>
